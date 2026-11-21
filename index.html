@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ritual by Padam — Tirana</title>
+  <meta name="description" content="Ritual by Padam — restaurant, cocktail bar and late-night rituals in the heart of Tirana." />
+  <meta name="theme-color" content="#0f0c0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c0a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='40' fill='%23d9a066'%3ER%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Intro curtain -->
+  <div class="curtain" aria-hidden="true">
+    <span class="curtain__mark">Ritual</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#top" aria-label="Ritual by Padam — home">
+      <span class="logo__main">Ritual</span>
+      <span class="logo__sub">by Padam</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#story" data-i18n="nav.story">Story</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+      <a href="#rituals" data-i18n="nav.rituals">Rituals</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#visit" data-i18n="nav.visit">Visit</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang" type="button" aria-label="Switch language">
+        <span data-lang="en" class="is-active">EN</span><span class="lang__sep">/</span><span data-lang="sq">AL</span>
+      </button>
+      <a class="btn btn--small" href="#reserve" data-i18n="nav.reserve">Reserve</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" aria-hidden="true">
+    <a href="#story" data-i18n="nav.story">Story</a>
+    <a href="#menu" data-i18n="nav.menu">Menu</a>
+    <a href="#rituals" data-i18n="nav.rituals">Rituals</a>
+    <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+    <a href="#visit" data-i18n="nav.visit">Visit</a>
+    <a href="#reserve" class="drawer__cta" data-i18n="nav.reserve">Reserve</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__bg media" data-img="assets/img/hero.jpg">
+        <div class="flame flame--a"></div>
+        <div class="flame flame--b"></div>
+        <div class="smoke"></div>
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow reveal" data-i18n="hero.eyebrow">Tirana · Est. 2026</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Ritual</span></span>
+        </h1>
+        <p class="hero__tag reveal" data-i18n="hero.tag">Eat slowly. Drink well. Stay a little longer.</p>
+        <div class="hero__cta reveal">
+          <a class="btn" href="#reserve" data-i18n="hero.cta1">Book a table</a>
+          <a class="btn btn--ghost" href="#menu" data-i18n="hero.cta2">See the menu</a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#story" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Dinner</span><i>✦</i><span>Cocktails</span><i>✦</i><span>Natural wine</span><i>✦</i><span>Late nights</span><i>✦</i><span>Sunday brunch</span><i>✦</i>
+        <span>Dinner</span><i>✦</i><span>Cocktails</span><i>✦</i><span>Natural wine</span><i>✦</i><span>Late nights</span><i>✦</i><span>Sunday brunch</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <section class="story section" id="story">
+      <div class="story__grid">
+        <div class="story__text">
+          <p class="eyebrow reveal" data-i18n="story.eyebrow">Our story</p>
+          <h2 class="h2 reveal" data-i18n-html="story.title">Every evening<br><em>is a ceremony.</em></h2>
+          <p class="lead reveal" data-i18n="story.p1">Ritual is the newest house from the Padam family — a place built around the small, repeated pleasures that make a night memorable: the first pour, the shared plate, the candle burning low.</p>
+          <p class="reveal" data-i18n="story.p2">Our kitchen cooks with what Albanian farmers bring us each morning, reworked with Mediterranean technique and served without hurry. The bar mixes seasonal cocktails and pours wines from small producers across the Balkans and beyond.</p>
+          <div class="stats reveal">
+            <div><strong data-count="12">0</strong><span data-i18n="story.s1">local farms</span></div>
+            <div><strong data-count="140">0</strong><span data-i18n="story.s2">wines on the list</span></div>
+            <div><strong data-count="2">0</strong><span data-i18n="story.s3">am last call</span></div>
+          </div>
+        </div>
+        <div class="story__media">
+          <figure class="media media--tall parallax reveal" data-speed="0.08" data-img="assets/img/story-1.jpg">
+            <div class="art art--table"></div>
+          </figure>
+          <figure class="media media--small parallax reveal" data-speed="-0.06" data-img="assets/img/story-2.jpg">
+            <div class="art art--glass"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote section">
+      <blockquote class="reveal">
+        <p data-i18n="quote.text">“A ritual is just a habit you’ve fallen in love with.”</p>
+        <cite data-i18n="quote.cite">— The Ritual kitchen</cite>
+      </blockquote>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu section" id="menu">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-i18n="menu.eyebrow">Menu</p>
+        <h2 class="h2 reveal" data-i18n-html="menu.title">Seasonal, <em>honest,</em> shared.</h2>
+      </div>
+      <div class="tabs reveal" role="tablist">
+        <button role="tab" class="tab is-active" aria-selected="true" data-tab="food" data-i18n="menu.tab.food">Kitchen</button>
+        <button role="tab" class="tab" aria-selected="false" data-tab="cocktails" data-i18n="menu.tab.cocktails">Cocktails</button>
+        <button role="tab" class="tab" aria-selected="false" data-tab="wine" data-i18n="menu.tab.wine">Wine</button>
+        <button role="tab" class="tab" aria-selected="false" data-tab="brunch" data-i18n="menu.tab.brunch">Brunch</button>
+      </div>
+      <div class="menu__panels">
+        <!-- Menu items are rendered from MENU in main.js -->
+        <div class="menu__panel is-active" data-panel="food" role="tabpanel"></div>
+        <div class="menu__panel" data-panel="cocktails" role="tabpanel"></div>
+        <div class="menu__panel" data-panel="wine" role="tabpanel"></div>
+        <div class="menu__panel" data-panel="brunch" role="tabpanel"></div>
+      </div>
+      <p class="menu__note reveal" data-i18n="menu.note">Prices in Albanian Lek (ALL). Please tell us about any allergies — our menu changes with the seasons.</p>
+    </section>
+
+    <!-- Rituals / experiences -->
+    <section class="rituals section" id="rituals">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-i18n="rituals.eyebrow">The rituals</p>
+        <h2 class="h2 reveal" data-i18n-html="rituals.title">From first light <em>to last call.</em></h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__media media" data-img="assets/img/ritual-brunch.jpg"><div class="art art--sun"></div></div>
+          <div class="card__body">
+            <span class="card__time">Sat – Sun · 10:00 – 15:00</span>
+            <h3 data-i18n="rituals.c1.title">The Morning Ritual</h3>
+            <p data-i18n="rituals.c1.text">Slow weekend brunch — fresh pastries, eggs every way, byrek straight from the oven and the city’s best espresso.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__media media" data-img="assets/img/ritual-dinner.jpg"><div class="art art--candle"></div></div>
+          <div class="card__body">
+            <span class="card__time">Tue – Sun · 19:00 – 23:30</span>
+            <h3 data-i18n="rituals.c2.title">The Evening Ritual</h3>
+            <p data-i18n="rituals.c2.text">Candlelit dinner from an open kitchen. Order the tasting menu and let the chef decide the pace of your night.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__media media" data-img="assets/img/ritual-night.jpg"><div class="art art--night"></div></div>
+          <div class="card__body">
+            <span class="card__time">Thu – Sat · 22:00 – 02:00</span>
+            <h3 data-i18n="rituals.c3.title">The Late Ritual</h3>
+            <p data-i18n="rituals.c3.text">Low lights, vinyl, and a cocktail list built for after midnight. Guest DJs every Friday.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Private events band -->
+    <section class="events section">
+      <div class="events__inner media" data-img="assets/img/events.jpg">
+        <div class="art art--smoke"></div>
+        <div class="events__content">
+          <p class="eyebrow reveal" data-i18n="events.eyebrow">Private events</p>
+          <h2 class="h2 reveal" data-i18n-html="events.title">Make it <em>your</em> ritual.</h2>
+          <p class="reveal" data-i18n="events.text">Birthdays, rehearsal dinners, launches and long tables for up to 80 guests. Our team will design the menu, the music and the mood with you.</p>
+          <a class="btn reveal" href="#reserve" data-i18n="events.cta">Plan an event</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery section" id="gallery">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow reveal" data-i18n="gallery.eyebrow">Gallery</p>
+          <h2 class="h2 reveal" data-i18n-html="gallery.title">Moments <em>at Ritual.</em></h2>
+        </div>
+        <a class="link reveal" href="https://instagram.com/ritualbypadam" target="_blank" rel="noopener">@ritualbypadam ↗</a>
+      </div>
+      <div class="gallery__grid">
+        <figure class="g g--1 media reveal" data-img="assets/img/gallery-1.jpg"><div class="art art--g1"></div></figure>
+        <figure class="g g--2 media reveal" data-img="assets/img/gallery-2.jpg"><div class="art art--g2"></div></figure>
+        <figure class="g g--3 media reveal" data-img="assets/img/gallery-3.jpg"><div class="art art--g3"></div></figure>
+        <figure class="g g--4 media reveal" data-img="assets/img/gallery-4.jpg"><div class="art art--g4"></div></figure>
+        <figure class="g g--5 media reveal" data-img="assets/img/gallery-5.jpg"><div class="art art--g5"></div></figure>
+        <figure class="g g--6 media reveal" data-img="assets/img/gallery-6.jpg"><div class="art art--g6"></div></figure>
+      </div>
+    </section>
+
+    <!-- Reserve -->
+    <section class="reserve section" id="reserve">
+      <div class="reserve__grid">
+        <div class="reserve__intro">
+          <p class="eyebrow reveal" data-i18n="reserve.eyebrow">Reservations</p>
+          <h2 class="h2 reveal" data-i18n-html="reserve.title">Save us <em>a seat.</em></h2>
+          <p class="reveal" data-i18n="reserve.text">Book online and we’ll confirm on WhatsApp. For parties larger than 8, or for private events, please call us directly.</p>
+          <ul class="contact-list reveal">
+            <li><span data-i18n="reserve.phone">Phone</span><a class="js-phone" href="#">—</a></li>
+            <li><span>Email</span><a class="js-email" href="#">—</a></li>
+            <li><span>Instagram</span><a href="https://instagram.com/ritualbypadam" target="_blank" rel="noopener">@ritualbypadam</a></li>
+          </ul>
+        </div>
+        <form class="form reveal" novalidate>
+          <div class="form__row">
+            <label><span data-i18n="form.name">Name</span><input name="name" type="text" required autocomplete="name" /></label>
+            <label><span data-i18n="form.phone">Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+          </div>
+          <div class="form__row form__row--3">
+            <label><span data-i18n="form.date">Date</span><input name="date" type="date" required /></label>
+            <label><span data-i18n="form.time">Time</span>
+              <select name="time" required></select>
+            </label>
+            <label><span data-i18n="form.guests">Guests</span>
+              <select name="guests" required>
+                <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+              </select>
+            </label>
+          </div>
+          <label><span data-i18n="form.occasion">Occasion (optional)</span>
+            <select name="occasion">
+              <option value="" data-i18n="form.occ.none">—</option>
+              <option data-i18n="form.occ.dinner">Dinner</option>
+              <option data-i18n="form.occ.brunch">Brunch</option>
+              <option data-i18n="form.occ.bday">Birthday</option>
+              <option data-i18n="form.occ.date">Date night</option>
+              <option data-i18n="form.occ.biz">Business</option>
+            </select>
+          </label>
+          <label><span data-i18n="form.notes">Notes</span><textarea name="notes" rows="3"></textarea></label>
+          <button class="btn btn--full" type="submit" data-i18n="form.submit">Request reservation</button>
+          <p class="form__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit section" id="visit">
+      <div class="visit__grid">
+        <div class="visit__info">
+          <p class="eyebrow reveal" data-i18n="visit.eyebrow">Visit</p>
+          <h2 class="h2 reveal" data-i18n-html="visit.title">Find us <em>in Tirana.</em></h2>
+          <div class="visit__cols reveal">
+            <div>
+              <h4 data-i18n="visit.address">Address</h4>
+              <p class="js-address">—</p>
+              <a class="link js-directions" href="#" target="_blank" rel="noopener" data-i18n="visit.directions">Get directions ↗</a>
+            </div>
+            <div>
+              <h4 data-i18n="visit.hours">Hours</h4>
+              <ul class="hours js-hours"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="visit__map reveal">
+          <iframe class="js-map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">Ritual</div>
+    <div class="footer__row">
+      <div class="footer__brand">
+        <span class="logo__main">Ritual</span>
+        <span class="logo__sub">by Padam</span>
+      </div>
+      <form class="newsletter" novalidate>
+        <label for="nl" data-i18n="footer.news">Hear about new menus and nights first</label>
+        <div class="newsletter__field">
+          <input id="nl" type="email" placeholder="you@email.com" required />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </div>
+      </form>
+      <div class="footer__links">
+        <a href="https://instagram.com/ritualbypadam" target="_blank" rel="noopener">Instagram</a>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#reserve" data-i18n="nav.reserve">Reserve</a>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© <span class="js-year"></span> Ritual by Padam · Tirana, Albania</span>
+      <a href="#top" data-i18n="footer.top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="main.js"></script>
+</body>
+</html>

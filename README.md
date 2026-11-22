@@ -27,7 +27,7 @@ python3 -m http.server 8000
 Everything you'll want to change lives at the top of **`main.js`**:
 
 - `CONFIG` — phone, WhatsApp number (receives reservations), email, address, map location, opening hours, bookable times.
-  > ⚠️ The phone/address currently default to Padam's public listing — confirm Ritual's own details before going live.
+  > The phone/WhatsApp number (069 876 8519) is from Ritual's Instagram posters. The address still defaults to Padam's public listing — confirm it before going live.
 - `MENU` — every dish/drink with price (in Lek) and an English + Albanian description. The current items are **placeholders**.
 - `I18N.sq` — Albanian translations of the page text. English text is written directly in `index.html`.
 

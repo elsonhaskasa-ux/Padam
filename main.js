@@ -5,10 +5,11 @@
    ========================================================= */
 
 const CONFIG = {
-  // TODO: confirm Ritual's own contact details (defaults are Padam's public listing)
-  phone: "+355 44 504 913",
-  whatsapp: "35544504913", // digits only, international format — reservations are sent here
+  // Reservation number from Ritual's Instagram posters
+  phone: "+355 69 876 8519",
+  whatsapp: "355698768519", // digits only, international format — reservation requests are sent here
   email: "", // e.g. "hello@ritualbypadam.al" — row is hidden while empty
+  // TODO: confirm Ritual's address (currently Padam's public listing)
   address: "Rruga Papa Gjon Pali II, Tiranë, Albania",
   mapQuery: "Padam Boutique Hotel, Tirana",
   // 0 = Sunday … 6 = Saturday. null = closed.
@@ -47,6 +48,14 @@ const MENU = {
       ],
     },
     {
+      group: { en: "Sushi", sq: "Sushi" },
+      items: [
+        { name: "All-you-can-eat sushi", price: 2500, en: "Every Saturday 19:00 – 22:00 · per person. Served fresh and without limits.", sq: "Çdo të shtunë 19:00 – 22:00 · për person. I freskët dhe pa limit.", tag: "Saturday" },
+        { name: "Salmon nigiri", price: 900, en: "Torched salmon, shiso, sweet soy.", sq: "Salmon i djegur lehtë, shiso, soje e ëmbël." },
+        { name: "Prawn & avocado roll", price: 1100, en: "Tempura prawn, avocado, sesame, spicy mayo.", sq: "Karkalec tempura, avokado, susam, majonezë pikante." },
+      ],
+    },
+    {
       group: { en: "To finish", sq: "Për të mbyllur" },
       items: [
         { name: "Trileçe", price: 650, en: "Three-milk cake, burnt caramel, sea salt.", sq: "Ëmbëlsirë me tre qumështe, karamel i djegur, kripë deti." },
@@ -62,6 +71,8 @@ const MENU = {
         { name: "Pyramid Old Fashioned", price: 1200, en: "Bourbon, fig leaf, walnut bitters.", sq: "Bourbon, gjethe fiku, bitter arre." },
         { name: "Blloku Spritz", price: 950, en: "Bitter orange, sparkling wine, sage.", sq: "Portokall i hidhur, verë e gazuar, sherebelë." },
         { name: "Midnight Negroni", price: 1100, en: "Gin, coffee-infused vermouth, Campari.", sq: "Xhin, vermut me kafe, Campari." },
+        { name: "Cosmopolitan", price: 1000, en: "Vodka, orange liqueur, fresh lime juice, cranberry juice, orange peel.", sq: "Vodka, liker portokalli, lëng limoni të freskët, lëng boronice, lëkurë portokalli." },
+        { name: "Grapefruit Paloma", price: 950, en: "Tequila, pink grapefruit, lime, soda, salted rim.", sq: "Tekila, grejpfrut rozë, lime, sodë, buzë me kripë." },
       ],
     },
     {
@@ -96,8 +107,9 @@ const MENU = {
       items: [
         { name: "Ritual breakfast", price: 1100, en: "Eggs, village cheese, olives, tomatoes, warm bread.", sq: "Vezë, djathë fshati, ullinj, domate, bukë e ngrohtë." },
         { name: "Turkish eggs", price: 950, en: "Poached eggs, garlic yogurt, chilli butter.", sq: "Vezë të ziera, kos me hudhër, gjalpë me djegës.", tag: "V" },
-        { name: "Pancakes", price: 850, en: "Ricotta pancakes, berries, mountain honey.", sq: "Petulla me rikotë, manaferra, mjaltë mali.", tag: "V" },
-        { name: "Smoked trout toast", price: 1150, en: "Ohrid-style trout, crème fraîche, dill, rye.", sq: "Troftë e tymosur, krem, kopër, bukë thekre." },
+        { name: "Belgian waffles", price: 850, en: "Crisp waffles, fresh strawberries and blueberries, chocolate sauce.", sq: "Vafla krokante, luleshtrydhe e boronica të freskëta, salcë çokollate.", tag: "V" },
+        { name: "Salmon & poached eggs", price: 1150, en: "Smoked salmon on toasted sourdough, poached eggs, herb oil.", sq: "Salmon i tymosur mbi bukë të thekur, vezë poshe, vaj me barishte." },
+        { name: "Fresh juice", price: 450, en: "Watermelon, orange or seasonal blend.", sq: "Shalqi, portokall ose përzierje sezonale." },
       ],
     },
   ],
@@ -112,7 +124,7 @@ const I18N = {
     "nav.gallery": "Galeria",
     "nav.visit": "Na vizitoni",
     "nav.reserve": "Rezervo",
-    "hero.eyebrow": "Tiranë · Që nga 2026",
+    "hero.eyebrow": "Tiranë · Restorant & Kokteil Bar",
     "hero.tag": "Ha ngadalë. Pi mirë. Qëndro pak më gjatë.",
     "hero.cta1": "Rezervo një tavolinë",
     "hero.cta2": "Shiko menunë",
@@ -134,12 +146,15 @@ const I18N = {
     "menu.note": "Çmimet në Lekë (ALL). Ju lutem na tregoni për çdo alergji — menuja jonë ndryshon me stinët.",
     "rituals.eyebrow": "Ritualet",
     "rituals.title": "Nga drita e parë <em>deri në porosinë e fundit.</em>",
+    "rituals.c1.time": "Çdo ditë · nga ora 09:00",
     "rituals.c1.title": "Rituali i Mëngjesit",
-    "rituals.c1.text": "Brunch i qetë i fundjavës — pasta të freskëta, vezë si t’i doni, byrek direkt nga furra dhe espresso më e mirë e qytetit.",
-    "rituals.c2.title": "Rituali i Mbrëmjes",
-    "rituals.c2.text": "Darkë nën dritën e qirinjve nga një kuzhinë e hapur. Porosisni menunë e degustimit dhe lëreni shefin të vendosë ritmin e natës.",
-    "rituals.c3.title": "Rituali i Vonë",
-    "rituals.c3.text": "Drita të ulëta, vinyl dhe një listë koktejesh për pas mesnate. DJ të ftuar çdo të premte.",
+    "rituals.c1.text": "Mëngjes dhe brunch pa nxitim — vafla me fruta të freskëta, vezë poshe mbi salmon të tymosur, lëngje të freskëta dhe një kafe e mirë.",
+    "rituals.c2.time": "Çdo të shtunë · 19:00 – 22:00",
+    "rituals.c2.title": "E shtuna e Sushit",
+    "rituals.c2.text": "Sushi pa limit, i freskët — zbuloni një botë shijesh, kafshatë pas kafshate. 2 500 lekë për person.",
+    "rituals.c3.time": "E enjte – e shtunë · 21:00 deri vonë",
+    "rituals.c3.title": "Netë Live & DJ",
+    "rituals.c3.text": "DJ të ftuar, muzikë live dhe koktej për pas errësirës — aty ku nata gjen ritmin e saj. Ndiqni Instagramin tonë për programin e javës.",
     "events.eyebrow": "Evente private",
     "events.title": "Bëje <em>ritualin</em> tënd.",
     "events.text": "Ditëlindje, darka para dasmës, prezantime dhe tavolina të gjata deri në 80 të ftuar. Ekipi ynë do të krijojë me ju menunë, muzikën dhe atmosferën.",
@@ -234,9 +249,11 @@ $$("[data-img]").forEach((el) => {
   img.className = "photo";
   img.alt = "";
   img.decoding = "async";
-  img.loading = "lazy";
-  img.onload = () => el.prepend(img);
+  img.loading = el.closest(".hero") ? "eager" : "lazy";
+  img.onload = () => img.classList.add("is-loaded");
+  img.onerror = () => img.remove(); // no photo yet → keep the CSS artwork
   img.src = el.dataset.img;
+  el.prepend(img);
 });
 
 /* ---------- Menu rendering ---------- */
@@ -395,7 +412,8 @@ if (!reduceMotion && parallaxEls.length) {
     const vh = window.innerHeight;
     parallaxEls.forEach((el) => {
       const r = el.getBoundingClientRect();
-      const offset = (r.top + r.height / 2 - vh / 2) * +el.dataset.speed;
+      const raw = (r.top + r.height / 2 - vh / 2) * +el.dataset.speed;
+      const offset = Math.max(-70, Math.min(70, raw));
       el.style.setProperty("--py", `${offset.toFixed(1)}px`);
     });
   };

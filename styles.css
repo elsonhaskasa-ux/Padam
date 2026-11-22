@@ -160,6 +160,12 @@ p { color: var(--ink-2); margin: 0 0 18px; }
 }
 .nav.is-hidden { transform: translateY(-100%); }
 .nav__logo, .footer__brand { display: flex; flex-direction: column; line-height: 1; }
+/* Image logo (assets/img/logo.svg|png) replaces the text wordmark when present */
+.logo__img { display: block; width: auto; object-fit: contain; }
+.nav__logo .logo__img { height: 44px; max-width: 160px; }
+.footer__brand .logo__img { height: 64px; max-width: 220px; }
+.curtain .logo__img { height: clamp(90px, 16vw, 160px); max-width: 70vw; animation: curtainIn 1s var(--ease) forwards; opacity: 0; }
+.has-logo > .logo__main, .has-logo > .logo__sub, .has-logo > .curtain__mark { display: none; }
 .logo__main { font-family: var(--serif); font-size: 30px; font-style: italic; letter-spacing: 0.01em; }
 .logo__sub { font-size: 9px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-top: 4px; padding-left: 2px; }
 .nav__links { display: flex; gap: 36px; }

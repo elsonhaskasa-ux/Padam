@@ -210,6 +210,24 @@ window.addEventListener("load", () => {
 // Safety net if load is slow (fonts/map)
 setTimeout(() => document.documentElement.classList.add("is-loaded"), 2500);
 
+/* ---------- Logo: drop assets/img/logo.svg (or .png) and it replaces the text wordmark ---------- */
+(function loadLogo(candidates) {
+  if (!candidates.length) return;
+  const probe = new Image();
+  probe.onload = () => {
+    $$(".nav__logo, .footer__brand, .curtain").forEach((el) => {
+      const img = document.createElement("img");
+      img.src = probe.src;
+      img.alt = "Ritual by Padam";
+      img.className = "logo__img";
+      el.classList.add("has-logo");
+      el.prepend(img);
+    });
+  };
+  probe.onerror = () => loadLogo(candidates.slice(1));
+  probe.src = candidates[0];
+})(["assets/img/logo.svg", "assets/img/logo.png"]);
+
 /* ---------- Real photos: drop files into assets/img and they replace the art ---------- */
 $$("[data-img]").forEach((el) => {
   const img = new Image();

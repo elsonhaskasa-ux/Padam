@@ -5,6 +5,7 @@ CSS artwork shown in that spot (no code changes needed). JPG, ~2000px on the lon
 
 | File | Where it appears | Shape |
 |---|---|---|
+| logo.svg *or* logo.png | Nav, footer and intro (replaces the text wordmark) | transparent background, light-coloured |
 | hero.jpg | Full-screen hero background | landscape |
 | story-1.jpg | Story section, large image | portrait |
 | story-2.jpg | Story section, small image | portrait |

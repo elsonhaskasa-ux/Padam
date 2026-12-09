@@ -382,13 +382,13 @@ p { color: var(--ink-2); margin: 0 0 18px; }
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
-  padding: 22px 0;
+  padding: 12px 0;
   background: var(--bg);
 }
 .marquee__track {
-  display: flex; width: max-content; gap: 40px; align-items: center;
+  display: flex; width: max-content; gap: 24px; align-items: center;
   animation: marquee 32s linear infinite;
-  font-family: var(--serif); font-size: clamp(26px, 3.4vw, 46px); font-style: italic; white-space: nowrap;
+  font-family: var(--serif); font-size: clamp(17px, 1.6vw, 22px); font-style: italic; white-space: nowrap;
 }
 .marquee__track i { font-style: normal; color: var(--gold); font-size: 0.5em; }
 @keyframes marquee { to { transform: translateX(-50%); } }

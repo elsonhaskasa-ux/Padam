@@ -202,8 +202,7 @@ const I18N = {
     "gallery.food": "Ushqim",
     "gallery.drinks": "Pije",
     "gallery.space": "Ambienti",
-    "gallery.people": "Njerëz",
-    "gallery.more": "Shfaq më shumë",
+        "gallery.more": "Shfaq më shumë",
     "reserve.eyebrow": "Rezervime",
     "reserve.title": "Na ruani <em>një vend.</em>",
     "reserve.text": "Rezervoni online dhe ne do t’ju konfirmojmë në WhatsApp. Për grupe më të mëdha se 8 persona ose për evente private, ju lutem na telefononi.",
@@ -470,15 +469,15 @@ if (!reduceMotion && parallaxEls.length) {
    Every photo lives in assets/img/g/. To add one: drop the file there and add a line
    below — [file number, category, aspect ratio (optional, width / height)]. */
 const GALLERY = [
-  [59, "space"], [25, "food", "4/5"], [32, "drinks"], [21, "people"],
+  [59, "space"], [25, "food", "4/5"], 
   [53, "space"], [30, "food"], [13, "drinks", "4/5"], [56, "space", "4/5"],
-  [38, "food"], [22, "people"], [9, "drinks"], [33, "food", "3/2"],
-  [52, "space"], [41, "food"], [28, "people"], [51, "drinks"],
-  [37, "food"], [18, "space"], [14, "drinks"], [35, "people", "3/2"],
-  [29, "food"], [48, "space", "1/2"], [15, "drinks"], [40, "food"],
-  [16, "people"], [57, "drinks"], [36, "food"], [50, "space"],
-  [46, "food", "3/2"], [19, "people"], [55, "drinks"], [12, "space"],
-  [39, "food"], [20, "people"], [42, "food"], [17, "space"],
+  [38, "food"], [9, "drinks"], [33, "food", "3/2"],
+  [52, "space"], [41, "food"], [51, "drinks"],
+  [37, "food"], [18, "space"], [14, "drinks"], 
+  [29, "food"], [15, "drinks"], [40, "food"],
+  [57, "drinks"], [36, "food"], [50, "space"],
+  [46, "food", "3/2"], [55, "drinks"], [12, "space"],
+  [39, "food"], [42, "food"], [17, "space"],
   [44, "food"], [11, "space"], [26, "food"], [60, "space"], [45, "food"], [31, "food"],
 ].map(([n, cat, ar]) => ({ src: `assets/img/g/${n}.jpg`, cat, ar: ar || "2/3" }));
 

@@ -25,91 +25,128 @@ const CONFIG = {
   bookingTimes: ["10:00", "11:00", "12:00", "13:00", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"],
 };
 
-/* Menu content — names stay the same in both languages, descriptions are translated.
-   tag: optional small badge (e.g. "V" for vegetarian, "Signature"). */
+/* Menu content — taken from Ritual's printed menus (Brunch, Kitchen, Sushi, Cocktails).
+   Each item: name, price in ALL (number, or [a, b] for two sizes), English (en) and Albanian (sq)
+   description, and an optional tag — a plain string or { en, sq }. */
+const S = (en, sq) => ({ en, sq: sq ?? en }); // helper: same text when sq omitted
 const MENU = {
   food: [
     {
-      group: { en: "To begin", sq: "Për të filluar" },
+      group: S("Side dishes", "Pjata anësore"),
       items: [
-        { name: "Sourdough & cultured butter", price: 450, en: "House loaf, whipped butter, Lezhë sea salt.", sq: "Bukë e shtëpisë, gjalpë i rrahur, kripë deti nga Lezha.", tag: "V" },
-        { name: "Byrek, reimagined", price: 750, en: "Crisp filo, wild greens, aged gjizë, chilli honey.", sq: "Peta krokante, zarzavate të egra, gjizë e regjur, mjaltë me djegës.", tag: "V" },
-        { name: "Tuna crudo", price: 1400, en: "Adriatic tuna, blood orange, fennel, Albanian olive oil.", sq: "Ton i Adriatikut, portokall i kuq, finok, vaj ulliri shqiptar." },
-        { name: "Truffle egg", price: 1200, en: "Slow-cooked egg, yogurt sauce, charred broccoli, black truffle.", sq: "Vezë e gatuar ngadalë, salcë kosi, brokoli i pjekur, tartuf i zi.", tag: "Signature" },
+        { name: "French Fries with Grana", price: 500, ...S("Fries with Grana cheese.", "Patate të skuqura me djathë Grana.") },
+        { name: "Bruschetta with Smoked Salmon", price: 450, ...S("Bruschetta topped with smoked salmon.", "Brusketa me salmon të tymosur.") },
+        { name: "Chicken Fingers with Almonds", price: 600, ...S("Crispy chicken pieces with almonds.", "Copa pule krokante me bajame.") },
+        { name: "Bao Buns", price: 800, ...S("Bao buns with crispy shrimp, guacamole and spicy sauce.", "Bukë bao me karkalec krokant, guacamole dhe salcë pikante.") },
+        { name: "Mini Tacos", price: 900, ...S("Mini tacos with Angus brisket, barbecue sauce and sour cream.", "Mini taco me mish gjoksi Angus, salcë barbecue dhe krem të freskët.") },
+        { name: "Classic Burger", price: 900, ...S("Beef patty, pickles, lettuce, cheddar, caramelised onions and fries.", "Burger klasik me qofte viçi, kastravec, sallatë jeshile, djathë çedar, qepë të karamelizuara dhe patate të skuqura.") },
+        { name: "Crunchy Shrimp", price: 900, ...S("Crispy shrimp with pistachio and sweet chili sauce.", "Karkaleca krokantë me fëstëk dhe salcë sweet chili (e ëmbël-pikante).") },
+        { name: "Mac and Cheese", price: 900, ...S("Macaroni with cheese.", "Makarona me djathë.") },
+        { name: "Cold Cuts", price: [800, 1600], tag: S("2 / 4 people", "2 / 4 persona"), ...S("Sharing board for 2 or 4: brie, Grana, mozzarella, scamorza, tahini, mortadella, bresaola, baked “milanese” cheese and cherry jam.", "Pjatë me produkte të ftohta për 2 ose 4 persona: brie, Grana, mocarela, djathë Scamorza, tahini, mortadela, bresaola, djathë i pjekur “milanese” dhe reçel qershie.") },
       ],
     },
     {
-      group: { en: "From the fire", sq: "Nga zjarri" },
+      group: S("Salads", "Sallata"),
       items: [
-        { name: "Lamb shoulder", price: 2400, en: "Twelve-hour lamb, smoked aubergine, pomegranate jus.", sq: "Qengj i gatuar 12 orë, patëllxhan i tymosur, lëng shege." },
-        { name: "Sea bass in salt crust", price: 2600, en: "Whole fish for two, lemon, wild herbs, grilled greens.", sq: "Peshk i plotë për dy, limon, barishte të egra, zarzavate në skarë." },
-        { name: "Dry-aged ribeye", price: 3800, en: "40-day aged, bone marrow butter, ember potatoes.", sq: "I regjur 40 ditë, gjalpë me palcë, patate në prush." },
-        { name: "Mushroom tavë", price: 1500, en: "Forest mushrooms baked in clay, polenta, sage.", sq: "Kërpudha pylli të pjekura në tavë balte, polentë, sherebelë.", tag: "V" },
+        { name: "Burrata Pugliese", price: 600, ...S("Burrata, cherry tomatoes, Genovese pesto.", "Burrata, domate qershi, pesto gjenoveze.") },
+        { name: "Ritual Salad", price: 650, ...S("Mixed greens, avocado, brie, dried figs, cherry tomatoes.", "Mix sallate, avokado, brie, fiq të thatë, domate qershi.") },
       ],
     },
     {
-      group: { en: "Sushi", sq: "Sushi" },
+      group: S("Bowls"),
       items: [
-        { name: "All-you-can-eat sushi", price: 2500, en: "Every Saturday 19:00 – 22:00 · per person. Served fresh and without limits.", sq: "Çdo të shtunë 19:00 – 22:00 · për person. I freskët dhe pa limit.", tag: "Saturday" },
-        { name: "Salmon nigiri", price: 900, en: "Torched salmon, shiso, sweet soy.", sq: "Salmon i djegur lehtë, shiso, soje e ëmbël." },
-        { name: "Prawn & avocado roll", price: 1100, en: "Tempura prawn, avocado, sesame, spicy mayo.", sq: "Karkalec tempura, avokado, susam, majonezë pikante." },
+        { name: "Chicken Fillet", price: 780, ...S("Cherry tomatoes, avocado, cucumber, corn, basmati rice.", "Domate qershi, avokado, kastravec, misër, oriz basmati.") },
+        { name: "Salmon Fillet", price: 930, ...S("Avocado, cherry tomatoes, basmati rice, cucumber, red beans.", "Avokado, domate qershi, oriz basmati, kastravec, fasule të kuqe.") },
+        { name: "Shrimp Quinoa", price: 880, ...S("Salmon, avocado, Philadelphia, spicy mayo.") },
       ],
     },
     {
-      group: { en: "To finish", sq: "Për të mbyllur" },
+      group: S("Desserts", "Ëmbëlsira"),
       items: [
-        { name: "Trileçe", price: 650, en: "Three-milk cake, burnt caramel, sea salt.", sq: "Ëmbëlsirë me tre qumështe, karamel i djegur, kripë deti." },
-        { name: "Fig & walnut", price: 700, en: "Roasted figs, walnut ice cream, mountain honey.", sq: "Fiq të pjekur, akullore arre, mjaltë mali." },
+        { name: "Chocolate Soufflé", price: 600, ...S("Ice cream, biscuit, seasonal fruit.", "Akullore, biskotë, fruta të stinës.") },
+        { name: "Classic Tiramisu", price: 500, ...S("The classic tiramisu.", "Tiramisu klasike.") },
+      ],
+    },
+  ],
+  sushi: [
+    {
+      group: S("Every Saturday", "Çdo të shtunë"),
+      items: [
+        { name: "All-you-can-eat Sushi", price: 2500, tag: S("per person", "për person"), ...S("Saturdays 19:00 – 22:00. Your Saturday ritual, served fresh and without limits.", "E shtunë 19:00 – 22:00. Rituali juaj i së shtunës, i freskët dhe pa limit.") },
+      ],
+    },
+    {
+      group: S("Classic rolls", "Rolle klasike"),
+      items: [
+        { name: "Spicy Ebi", price: 950, ...S("Shrimp, spicy mayo.") },
+        { name: "California Roll", price: 1200, ...S("Crab, avocado, unagi, mango cream.") },
+        { name: "Tuna Tartare Roll", price: 1700, ...S("Tuna, avocado, herbs, spicy mayo.") },
+        { name: "Hoso", price: 500, ...S("Sea bass, salmon, tuna, avocado.") },
+        { name: "Crunchy Roll", price: 1800, ...S("Salmon, avocado, Philadelphia, spicy mayo.") },
+      ],
+    },
+    {
+      group: S("Special maki rolls", "Maki speciale"),
+      items: [
+        { name: "Golden Tuna Truffle", price: 2200, ...S("Truffle, tuna, cucumber, spicy mayo.") },
+        { name: "Sweet Salmon", price: 1000, ...S("Salmon tartare, avocado, cucumber, spicy mayo.") },
+        { name: "Sweet & Spicy", price: 1600, ...S("Salmon, sea bass, shrimp, Philadelphia, avocado, spicy mayo.") },
+        { name: "White Tail Roll", price: 1600, ...S("Hamachi, ponzu, herbs, cucumber, torched hamachi.") },
+        { name: "Tri Color Roll", price: 1800, ...S("Sea bass / hamachi, tuna, salmon, herbs, cucumber, avocado.") },
+        { name: "Violet Sea Roll", price: 1500, ...S("Violet, sea bass, cucumber, spicy mayo, unagi.") },
+      ],
+    },
+    {
+      group: S("Sashimi & nigiri"),
+      items: [
+        { name: "Sashimi", price: 450, ...S("Salmon, tuna, sea bass.") },
+        { name: "Sashimi Mix", price: 650, ...S("Salmon, avocado, ponzu.") },
+        { name: "Nigiri", price: 450, ...S("Salmon, tuna, sea bass.") },
+        { name: "Nigiri Mix", price: 650, ...S("A selection of nigiri.", "Përzgjedhje nigiri.") },
+      ],
+    },
+    {
+      group: S("Tartare"),
+      items: [
+        { name: "Tuna Tartare", price: 950, ...S("Tuna, ponzu, avocado, spicy mayo.") },
+        { name: "Salmon Tartare", price: 900, ...S("Salmon, avocado, ponzu.") },
+      ],
+    },
+    {
+      group: S("Specials", "Speciale"),
+      items: [
+        { name: "Shrimp Tempura", price: 850, ...S("Tempura shrimp.") },
+        { name: "Ocean Trio", price: 800, ...S("Salmon, tuna, sea bass.") },
       ],
     },
   ],
   cocktails: [
     {
-      group: { en: "Ritual signatures", sq: "Firmat e Ritual" },
+      group: S("Signature cocktails", "Koktejet firmë"),
       items: [
-        { name: "The Ritual", price: 1100, en: "Raki infused with mountain tea, honey, lemon, smoke.", sq: "Raki me çaj mali, mjaltë, limon, tym.", tag: "Signature" },
-        { name: "Pyramid Old Fashioned", price: 1200, en: "Bourbon, fig leaf, walnut bitters.", sq: "Bourbon, gjethe fiku, bitter arre." },
-        { name: "Blloku Spritz", price: 950, en: "Bitter orange, sparkling wine, sage.", sq: "Portokall i hidhur, verë e gazuar, sherebelë." },
-        { name: "Midnight Negroni", price: 1100, en: "Gin, coffee-infused vermouth, Campari.", sq: "Xhin, vermut me kafe, Campari." },
-        { name: "Cosmopolitan", price: 1000, en: "Vodka, orange liqueur, fresh lime juice, cranberry juice, orange peel.", sq: "Vodka, liker portokalli, lëng limoni të freskët, lëng boronice, lëkurë portokalli." },
-        { name: "Grapefruit Paloma", price: 950, en: "Tequila, pink grapefruit, lime, soda, salted rim.", sq: "Tekila, grejpfrut rozë, lime, sodë, buzë me kripë." },
-      ],
-    },
-    {
-      group: { en: "Zero proof", sq: "Pa alkool" },
-      items: [
-        { name: "Garden Ritual", price: 650, en: "Cucumber, basil, elderflower, soda.", sq: "Kastravec, borzilok, lule shtogu, sodë." },
-        { name: "Sour Cherry Fizz", price: 650, en: "Sour cherry, verjus, tonic.", sq: "Vishnje, lëng rrushi të papjekur, tonik." },
-      ],
-    },
-  ],
-  wine: [
-    {
-      group: { en: "By the glass", sq: "Me gotë" },
-      items: [
-        { name: "Shesh i Bardhë", price: 700, en: "Albania — crisp, citrus, white flowers.", sq: "Shqipëri — e freskët, agrume, lule të bardha." },
-        { name: "Kallmet", price: 850, en: "Albania — dark cherry, spice, soft tannins.", sq: "Shqipëri — qershi e errët, erëza, tanine të buta." },
-        { name: "Vranac", price: 800, en: "Montenegro — plum, pepper, full-bodied.", sq: "Mal i Zi — kumbull, piper, e plotë." },
-        { name: "Orange Pulës", price: 900, en: "Albania — skin-contact, apricot, tea.", sq: "Shqipëri — kontakt me lëkurën, kajsi, çaj." },
-      ],
-    },
-    {
-      group: { en: "Sparkling", sq: "Të gazuara" },
-      items: [
-        { name: "Prosecco Superiore", price: 900, en: "Italy — fine bubbles, green apple.", sq: "Itali — flluska të imëta, mollë jeshile." },
-        { name: "Champagne Brut", price: 2200, en: "France — brioche, citrus, mineral.", sq: "Francë — brioshe, agrume, minerale." },
+        { name: "My Ritual", price: 1000, tag: S("Sour", "I thartë"), ...S("Hendrick’s gin, St-Germain, lime juice, orange bitters.") },
+        { name: "Blush Hour", price: 1000, tag: S("Sweet", "I ëmbël"), ...S("Grey Goose vodka, maraschino liqueur, elderflower liqueur, lime juice.") },
+        { name: "Kumquat Kiss", price: 1000, tag: S("Medium", "Mesatar"), ...S("Hennessy V.S., honey, kumquat, fresh mint.") },
+        { name: "Fizz Poison", price: 1000, tag: S("Sour", "I thartë"), ...S("Hendrick’s gin, fresh raspberries, jasmine, lemon juice.") },
+        { name: "Tropical Crash", price: 1000, tag: S("Medium", "Mesatar"), ...S("Bacardí Carta Blanca, Havana Club 7 Años, triple sec, pineapple juice, lime juice.") },
       ],
     },
   ],
   brunch: [
     {
-      group: { en: "Weekend mornings", sq: "Mëngjeset e fundjavës" },
+      group: S("Brunch"),
       items: [
-        { name: "Ritual breakfast", price: 1100, en: "Eggs, village cheese, olives, tomatoes, warm bread.", sq: "Vezë, djathë fshati, ullinj, domate, bukë e ngrohtë." },
-        { name: "Turkish eggs", price: 950, en: "Poached eggs, garlic yogurt, chilli butter.", sq: "Vezë të ziera, kos me hudhër, gjalpë me djegës.", tag: "V" },
-        { name: "Belgian waffles", price: 850, en: "Crisp waffles, fresh strawberries and blueberries, chocolate sauce.", sq: "Vafla krokante, luleshtrydhe e boronica të freskëta, salcë çokollate.", tag: "V" },
-        { name: "Salmon & poached eggs", price: 1150, en: "Smoked salmon on toasted sourdough, poached eggs, herb oil.", sq: "Salmon i tymosur mbi bukë të thekur, vezë poshe, vaj me barishte." },
-        { name: "Fresh juice", price: 450, en: "Watermelon, orange or seasonal blend.", sq: "Shalqi, portokall ose përzierje sezonale." },
+        { name: "Pistachio Croissant", price: 200, ...S("Croissant with pistachio.", "Kroasant me fëstëk.") },
+        { name: "Nutella Croissant", price: 200, ...S("Croissant with Nutella.", "Kroasant me Nutella.") },
+        { name: "Salted Croissant", price: 250, ...S("Philadelphia, prosciutto, mixed greens, cherry tomatoes.", "Philadelphia, proshutë, miks sallate, pomodorini.") },
+        { name: "Homemade Muesli", price: 450, ...S("Oats, banana, blueberries, honey.", "Tërshërë, banane, boronicë, mjaltë.") },
+        { name: "Pancakes", price: 500, ...S("Nutella, strawberries, blueberries, raspberries, hazelnuts.", "Nutella, luleshtrydhe, boronicë, mjedër, lajthi.") },
+        { name: "Royal Baguette", price: 500, ...S("Scrambled eggs, pancetta, crème fraîche, cherry tomatoes.", "Vezë skrembell, pancetë, krem fresh, pomodorini.") },
+        { name: "Avocado Toast", price: 550, ...S("Avocado cream, poached egg, hollandaise sauce.", "Krem avokadoje, vezë poché, salcë hollandeze.") },
+        { name: "Waffle", price: 550, ...S("Nutella, fresh fruit, blueberries.", "Nutella, fruta të freskëta, boronicë.") },
+        { name: "Classic Breakfast", price: 600, ...S("Two eggs, avocado, cherry tomatoes, cucumber, white cheese.", "2 vezë, avokado, pomodorini, kastravec, djathë i bardhë.") },
+        { name: "Salmon Toast", price: 670, ...S("Poached egg, crème fraîche, smoked salmon, spring onion.", "Vezë poché, krem fresh, salmon i tymosur, qepë të njoma.") },
+        { name: "Burrata Sandwich", price: 670, ...S("Baguette, burrata, basil pesto, mixed greens, sun-dried tomatoes.", "Bagetë, burrata, pesto borziloku, miks sallate, domate të thata.") },
       ],
     },
   ],
@@ -132,18 +169,18 @@ const I18N = {
     "story.title": "Çdo mbrëmje<br><em>është një ceremoni.</em>",
     "story.p1": "Ritual është shtëpia më e re e familjes Padam — një vend i ndërtuar rreth kënaqësive të vogla që e bëjnë një natë të paharrueshme: gota e parë, pjata e ndarë, qiriu që digjet ngadalë.",
     "story.p2": "Kuzhina jonë gatuan me atë që fermerët shqiptarë na sjellin çdo mëngjes, e ripunuar me teknikë mesdhetare dhe e shërbyer pa nxitim. Bari përgatit koktej sezonalë dhe verëra nga prodhues të vegjël të Ballkanit e më gjerë.",
-    "story.s1": "ferma vendase",
-    "story.s2": "verëra në listë",
-    "story.s3": "porosia e fundit",
+    "story.s1": "pjata brunch",
+    "story.s2": "krijime sushi",
+    "story.s3": "koktej firmë",
     "quote.text": "“Një ritual është thjesht një zakon për të cilin je dashuruar.”",
     "quote.cite": "— Kuzhina e Ritual",
     "menu.eyebrow": "Menuja",
     "menu.title": "Sezonale, <em>e sinqertë,</em> për të ndarë.",
     "menu.tab.food": "Kuzhina",
     "menu.tab.cocktails": "Koktejet",
-    "menu.tab.wine": "Vera",
+    "menu.tab.sushi": "Sushi",
     "menu.tab.brunch": "Brunch",
-    "menu.note": "Çmimet në Lekë (ALL). Ju lutem na tregoni për çdo alergji — menuja jonë ndryshon me stinët.",
+    "menu.note": "Çmimet në Lekë (ALL). Ju lutem na tregoni për çdo alergji.",
     "rituals.eyebrow": "Ritualet",
     "rituals.title": "Nga drita e parë <em>deri në porosinë e fundit.</em>",
     "rituals.c1.time": "Çdo ditë · nga ora 09:00",
@@ -257,9 +294,11 @@ $$("[data-img]").forEach((el) => {
 });
 
 /* ---------- Menu rendering ---------- */
-function formatPrice(n) {
-  return n.toLocaleString("en-US").replace(/,/g, " ") + " L";
+function formatPrice(p) {
+  const fmt = (n) => n.toLocaleString("en-US");
+  return (Array.isArray(p) ? p.map(fmt).join(" / ") : fmt(p)) + " ALL";
 }
+const tagText = (tag) => (typeof tag === "string" ? tag : tag[lang]);
 function renderMenu() {
   Object.entries(MENU).forEach(([key, groups]) => {
     const panel = $(`[data-panel="${key}"]`);
@@ -273,7 +312,7 @@ function renderMenu() {
             .map(
               (it) => `
             <div class="dish">
-              <span class="dish__name">${it.name}${it.tag ? `<small>${it.tag}</small>` : ""}</span>
+              <span class="dish__name">${it.name}${it.tag ? `<small>${tagText(it.tag)}</small>` : ""}</span>
               <span class="dish__price">${formatPrice(it.price)}</span>
               <p class="dish__desc">${it[lang]}</p>
             </div>`

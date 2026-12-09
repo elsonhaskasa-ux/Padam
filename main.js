@@ -228,7 +228,6 @@ const I18N = {
     "closing.title": "Tavolina juaj <em>ju pret.</em>",
     "closing.sub": "Çdo ditë nga ora 07:30 · Tiranë",
     "closing.cta": "Rezervo një tavolinë",
-    "footer.news": "Mësoni të parët për menutë dhe netët e reja",
     "footer.top": "Kthehu lart ↑",
   },
   msg: {
@@ -236,16 +235,12 @@ const I18N = {
       closed: "Closed",
       invalid: "Please fill in your name, phone, date and time.",
       sent: "Opening WhatsApp — we’ll confirm your table shortly.",
-      nl: "Thank you — you’re on the list.",
-      nlBad: "Please enter a valid email.",
       waIntro: "Hello Ritual! I'd like to request a reservation:",
     },
     sq: {
       closed: "Mbyllur",
       invalid: "Ju lutem plotësoni emrin, telefonin, datën dhe orën.",
       sent: "Po hapet WhatsApp — do t’ju konfirmojmë tavolinën së shpejti.",
-      nl: "Faleminderit — jeni në listë.",
-      nlBad: "Ju lutem shkruani një email të vlefshëm.",
       waIntro: "Përshëndetje Ritual! Dëshiroj të bëj një rezervim:",
     },
   },
@@ -595,16 +590,6 @@ form.addEventListener("submit", (e) => {
   ].filter(Boolean);
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
   msg.textContent = t("sent");
-});
-
-/* ---------- Newsletter (front-end only; connect to your provider) ---------- */
-$(".newsletter").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const input = $("#nl");
-  const label = $(".newsletter label");
-  if (!/^\S+@\S+\.\S+$/.test(input.value)) { label.textContent = t("nlBad"); return; }
-  label.textContent = t("nl");
-  input.value = "";
 });
 
 /* ---------- Cursor ---------- */

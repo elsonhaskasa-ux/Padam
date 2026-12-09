@@ -10,7 +10,7 @@ CSS artwork shown in that spot (no code changes needed). JPG, ~2000px on the lon
 | story-1.jpg | Story section, large image | portrait |
 | story-2.jpg | Story section, small image | portrait |
 | ritual-brunch.jpg | "Morning Ritual" card | portrait 4:5 |
-| ritual-dinner.jpg | "Evening Ritual" card | portrait 4:5 |
-| ritual-night.jpg | "Late Ritual" card | portrait 4:5 |
+| ritual-sushi.jpg | "Sushi Saturday" card | portrait 4:5 |
+| ritual-night.jpg | "Live & DJ Nights" card | portrait 4:5 |
 | events.jpg | Private events banner | wide landscape |
 | gallery-1.jpg … gallery-6.jpg | Gallery grid | mixed |

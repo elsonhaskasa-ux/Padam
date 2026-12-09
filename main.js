@@ -9,7 +9,6 @@ const CONFIG = {
   phone: "+355 69 876 8519",
   whatsapp: "355698768519", // digits only, international format — reservation requests are sent here
   email: "", // e.g. "hello@ritualbypadam.al" — row is hidden while empty
-  // TODO: confirm Ritual's address (currently Padam's public listing)
   address: "Rruga Papa Gjon Pali II, Tiranë, Albania",
   mapQuery: "Padam Boutique Hotel, Tirana",
   // 0 = Sunday … 6 = Saturday. null = closed.
@@ -165,17 +164,20 @@ const I18N = {
     "hero.tag": "Rituali yt i përditshëm.",
     "hero.cta1": "Rezervo një tavolinë",
     "hero.cta2": "Shiko menunë",
+    "hero.cta3": "Na telefononi",
     "story.eyebrow": "Historia jonë",
     "story.title": "Çdo mbrëmje<br><em>është një ceremoni.</em>",
-    "story.p1": "Ritual është shtëpia më e re e familjes Padam — një vend i ndërtuar rreth kënaqësive të vogla që e bëjnë një natë të paharrueshme: gota e parë, pjata e ndarë, qiriu që digjet ngadalë.",
-    "story.p2": "Kuzhina jonë gatuan me atë që fermerët shqiptarë na sjellin çdo mëngjes, e ripunuar me teknikë mesdhetare dhe e shërbyer pa nxitim. Bari përgatit koktej sezonalë dhe verëra nga prodhues të vegjël të Ballkanit e më gjerë.",
-    "story.s1": "pjata brunch",
-    "story.s2": "krijime sushi",
-    "story.s3": "koktej firmë",
+    "story.p1": "Ritual është shtëpia më e re e familjes Padam — një vend i ndërtuar rreth kënaqësive të vogla që e bëjnë një ditë të paharrueshme: kafeja e mëngjesit, pjata që ndahet me të tjerët, gota e parë e mbrëmjes.",
+    "story.p2": "Gatuajmë vetëm me përbërësit më të mirë, të zgjedhur me kujdes dhe të përgatitur me përkushtim, dhe i shërbejmë pa nxitim. Nga brunch-i te sushi e koktejet tona të veçanta, çdo pjatë dhe çdo gotë është bërë për t’u kujtuar.",
+    "story.s1": "hapur çdo ditë",
+    "story.v2": "E shtunë",
+    "story.s2": "e shtuna e sushit",
+    "story.v3": "Enj–Sht",
+    "story.s3": "netë live & DJ",
     "quote.text": "“Një ritual është thjesht një zakon për të cilin je dashuruar.”",
     "quote.cite": "— Kuzhina e Ritual",
     "menu.eyebrow": "Menuja",
-    "menu.title": "Sezonale, <em>e sinqertë,</em> për të ndarë.",
+    "menu.title": "Sezonale, <em>e sinqertë,</em> për t’u ndarë.",
     "menu.tab.food": "Kuzhina",
     "menu.tab.cocktails": "Koktejet",
     "menu.tab.sushi": "Sushi",
@@ -191,10 +193,10 @@ const I18N = {
     "rituals.c2.text": "Sushi pa limit, i freskët — zbuloni një botë shijesh, kafshatë pas kafshate. 2 500 lekë për person.",
     "rituals.c3.time": "E enjte – e shtunë · 21:00 deri vonë",
     "rituals.c3.title": "Netë Live & DJ",
-    "rituals.c3.text": "DJ të ftuar, muzikë live dhe koktej për pas errësirës — aty ku nata gjen ritmin e saj. Ndiqni Instagramin tonë për programin e javës.",
+    "rituals.c3.text": "DJ të ftuar, muzikë live dhe koktej për netët e vona — aty ku nata gjen ritmin e saj. Ndiqni Instagramin tonë për programin e javës.",
     "events.eyebrow": "Evente private",
     "events.title": "Bëje <em>ritualin</em> tënd.",
-    "events.text": "Ditëlindje, darka para dasmës, prezantime dhe tavolina të gjata deri në 80 të ftuar. Ekipi ynë do të krijojë me ju menunë, muzikën dhe atmosferën.",
+    "events.text": "Ditëlindje, festime, prezantime dhe tavolina të gjata me miqtë. Ekipi ynë do të krijojë me ju menunë, muzikën dhe atmosferën.",
     "events.cta": "Planifiko një event",
     "gallery.eyebrow": "Galeria",
     "gallery.title": "Momente <em>në Ritual.</em>",
@@ -202,7 +204,7 @@ const I18N = {
     "gallery.food": "Ushqim",
     "gallery.drinks": "Pije",
     "gallery.space": "Ambienti",
-        "gallery.more": "Shfaq më shumë",
+    "gallery.more": "Shfaq më shumë",
     "reserve.eyebrow": "Rezervime",
     "reserve.title": "Na ruani <em>një vend.</em>",
     "reserve.text": "Rezervoni online dhe ne do t’ju konfirmojmë në WhatsApp. Për grupe më të mëdha se 8 persona ose për evente private, ju lutem na telefononi.",
@@ -212,7 +214,7 @@ const I18N = {
     "form.date": "Data",
     "form.time": "Ora",
     "form.guests": "Persona",
-    "form.occasion": "Rasti (opsionale)",
+    "form.occasion": "Rasti (opsional)",
     "form.occ.dinner": "Darkë",
     "form.occ.brunch": "Brunch",
     "form.occ.bday": "Ditëlindje",
@@ -223,7 +225,7 @@ const I18N = {
     "visit.eyebrow": "Na vizitoni",
     "visit.title": "Na gjeni <em>në Tiranë.</em>",
     "visit.address": "Adresa",
-    "visit.directions": "Merr udhëzimet ↗",
+    "visit.directions": "Merrni udhëzimet ↗",
     "visit.hours": "Orari",
     "closing.title": "Tavolina juaj <em>ju pret.</em>",
     "closing.sub": "Çdo ditë nga ora 07:30 · Tiranë",
@@ -259,11 +261,11 @@ let lang = storage.get("ritual-lang") === "sq" ? "sq" : "en";
 const t = (key) => I18N.msg[lang][key];
 
 /* ---------- Intro ---------- */
-window.addEventListener("load", () => {
-  setTimeout(() => document.documentElement.classList.add("is-loaded"), 700);
-});
-// Safety net if load is slow (fonts/map)
-setTimeout(() => document.documentElement.classList.add("is-loaded"), 2500);
+// Lift the intro as soon as the page is ready — never wait for the map or late images.
+const lift = () => document.documentElement.classList.add("is-loaded");
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(lift, 350));
+else setTimeout(lift, 350);
+setTimeout(lift, 1200);
 
 /* ---------- Logo: drop assets/img/logo.svg (or .png) and it replaces the text wordmark ---------- */
 (function loadLogo(candidates) {
@@ -287,12 +289,15 @@ setTimeout(() => document.documentElement.classList.add("is-loaded"), 2500);
 $$("[data-img]").forEach((el) => {
   const img = new Image();
   img.className = "photo";
-  img.alt = "";
+  img.alt = el.dataset.alt || "";
   img.decoding = "async";
-  img.loading = el.closest(".hero") ? "eager" : "lazy";
+  const isHero = !!el.closest(".hero");
+  img.loading = isHero ? "eager" : "lazy";
+  if (isHero) img.fetchPriority = "high";
   img.onload = () => img.classList.add("is-loaded");
   img.onerror = () => img.remove(); // no photo yet → keep the CSS artwork
-  img.src = el.dataset.img;
+  const small = el.dataset.imgSm && window.matchMedia("(max-width: 820px)").matches;
+  img.src = small ? el.dataset.imgSm : el.dataset.img;
   el.prepend(img);
 });
 
@@ -467,17 +472,40 @@ if (!reduceMotion && parallaxEls.length) {
    Every photo lives in assets/img/g/. To add one: drop the file there and add a line
    below — [file number, category, aspect ratio (optional, width / height)]. */
 const GALLERY = [
-  [59, "space"], [25, "food", "4/5"], 
-  [53, "space"], [30, "food"], [13, "drinks", "4/5"], [56, "space", "4/5"],
-  [38, "food"], [9, "drinks"], [33, "food", "3/2"],
-  [52, "space"], [41, "food"], [51, "drinks"],
-  [37, "food"], [18, "space"], [14, "drinks"], 
-  [29, "food"], [15, "drinks"], [40, "food"],
-  [57, "drinks"], [36, "food"], [50, "space"],
-  [46, "food", "3/2"], [55, "drinks"], [12, "space"],
-  [39, "food"], [42, "food"], [17, "space"],
-  [44, "food"], [11, "space"], [26, "food"], [60, "space"], [45, "food"], [31, "food"],
-].map(([n, cat, ar]) => ({ src: `assets/img/g/${n}.jpg`, cat, ar: ar || "2/3" }));
+  [59, "space", "", "Arched dining room with an olive tree"],
+  [25, "food", "4/5", "Fries, burrata, sushi and a martini on red marble"],
+  [53, "space", "", "Arches framing a booth beneath a large painting"],
+  [30, "food", "", "Sushi, tartare and drinks seen from above"],
+  [13, "drinks", "4/5", "Two martinis raised in a toast"],
+  [56, "space", "4/5", "Arched corridor with a lit plant"],
+  [38, "food", "", "Sushi platter on red marble"],
+  [9, "drinks", "", "Pink coupe cocktail in the afternoon sun"],
+  [33, "food", "3/2", "Salmon poke bowl"],
+  [52, "space", "", "Mirror wall with gold petals and plants"],
+  [41, "food", "", "A bowl of tartare served by hand"],
+  [51, "drinks", "", "Prosecco poured at the table"],
+  [37, "food", "", "Sushi rolls and cocktails on the table"],
+  [18, "space", "", "Dining room by the window in daylight"],
+  [14, "drinks", "", "Orange sour with a dried orange slice"],
+  [29, "food", "", "Shrimp salad bowl"],
+  [15, "drinks", "", "Martini with an olive"],
+  [40, "food", "", "Sushi roll lifted with chopsticks"],
+  [57, "drinks", "", "Bottles lit along the back bar"],
+  [36, "food", "", "Chocolate pancakes with fresh berries"],
+  [50, "space", "", "Mirror wall in golden evening light"],
+  [46, "food", "3/2", "Burrata salad with a cocktail"],
+  [55, "drinks", "", "Prosecco being poured into a flute"],
+  [12, "space", "", "The dining room in the evening"],
+  [39, "food", "", "Shared plate on a banana leaf with lime"],
+  [42, "food", "", "Croissant with pistachio cream and berries"],
+  [17, "space", "", "Garden entrance and steps"],
+  [44, "food", "", "Burger, fries and sides"],
+  [11, "space", "", "Padam sign by the entrance stairs"],
+  [26, "food", "", "Crunchy pistachio shrimp"],
+  [60, "space", "", "The Padam sign seen through a window"],
+  [45, "food", "", "Burger and sides beside the olive tree"],
+  [31, "food", "", "Salmon bowl with avocado"],
+].map(([n, cat, ar, alt]) => ({ src: `assets/img/g/${n}.jpg`, cat, ar: ar || "2/3", alt }));
 
 const galleryEl = $(".js-gallery");
 const moreBtn = $(".js-more");
@@ -486,8 +514,8 @@ let galleryFilter = "all";
 let galleryExpanded = false;
 
 galleryEl.innerHTML = GALLERY.map((p, i) =>
-  `<button class="g" data-i="${i}" data-cat="${p.cat}" style="--ar:${p.ar}" aria-label="Open photo ${i + 1}">` +
-  `<img src="${p.src}" alt="Ritual by Padam" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')"></button>`
+  `<button class="g" data-i="${i}" data-cat="${p.cat}" style="--ar:${p.ar}" aria-label="Open photo: ${p.alt}">` +
+  `<img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')"></button>`
 ).join("");
 const tiles = $$(".g", galleryEl);
 
@@ -525,7 +553,9 @@ const lbImg = $(".lightbox__img", lightbox);
 let lbList = [], lbPos = 0;
 function lbShow(pos) {
   lbPos = (pos + lbList.length) % lbList.length;
-  lbImg.src = GALLERY[+lbList[lbPos].dataset.i].src;
+  const item = GALLERY[+lbList[lbPos].dataset.i];
+  lbImg.src = item.src;
+  lbImg.alt = item.alt;
   $(".lightbox__count", lightbox).textContent = `${lbPos + 1} / ${lbList.length}`;
 }
 const lbClose = () => { lightbox.classList.remove("is-open"); document.body.style.overflow = ""; };
@@ -591,6 +621,20 @@ form.addEventListener("submit", (e) => {
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
   msg.textContent = t("sent");
 });
+
+/* ---------- Floating WhatsApp button (appears after the hero) ---------- */
+const wa = document.createElement("a");
+wa.className = "wa-float";
+wa.target = "_blank";
+wa.rel = "noopener";
+wa.setAttribute("aria-label", "WhatsApp");
+wa.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>';
+document.body.appendChild(wa);
+const setWa = () => { wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lang === "sq" ? "Përshëndetje Ritual!" : "Hello Ritual!")}`; };
+setWa();
+$(".lang").addEventListener("click", setWa);
+const heroEl = $(".hero");
+new IntersectionObserver(([e]) => wa.classList.toggle("is-on", !e.isIntersecting), { threshold: 0.15 }).observe(heroEl);
 
 /* ---------- Cursor ---------- */
 const cursor = $(".cursor");

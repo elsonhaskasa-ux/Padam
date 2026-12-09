@@ -3,14 +3,100 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ritual by Padam — Tirana</title>
-  <meta name="description" content="Ritual by Padam — restaurant, cocktail bar and late-night rituals in the heart of Tirana." />
-  <meta name="theme-color" content="#0f0c0a" />
+  <title>Ritual by Padam — Restaurant &amp; Cocktail Bar in Tirana</title>
+  <meta name="description" content="Ritual by Padam in Tirana: brunch from 07:30 every day, Sushi Saturday, signature cocktails and live &amp; DJ nights. Book a table on WhatsApp." />
+  <meta name="theme-color" content="#0d0b09" />
+
+  <!-- Link preview (WhatsApp, Instagram, Facebook, X) -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:site_name" content="Ritual by Padam" />
+  <meta property="og:title" content="Ritual by Padam — Tirana" />
+  <meta property="og:description" content="Your daily ritual. Brunch from 07:30, Sushi Saturday, cocktails and live &amp; DJ nights." />
+  <meta property="og:url" content="https://web-production-e0cd8b21.up.railway.app/" />
+  <meta property="og:image" content="https://web-production-e0cd8b21.up.railway.app/assets/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ritual by Padam dining room" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="sq_AL" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/img/icon-180.png" type="image/png" sizes="180x180" />
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png" />
+
+  <!-- Load the first photo early; a smaller one on phones -->
+  <link rel="preload" as="image" href="assets/img/hero-sm.jpg" media="(max-width: 820px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/img/hero.jpg" media="(min-width: 821px)" fetchpriority="high" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c0a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='40' fill='%23d9a066'%3ER%3C/text%3E%3C/svg%3E" />
+
+  <!-- Restaurant details for Google -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Ritual by Padam",
+  "url": "https://web-production-e0cd8b21.up.railway.app/",
+  "image": "https://web-production-e0cd8b21.up.railway.app/assets/img/og.jpg",
+  "logo": "https://web-production-e0cd8b21.up.railway.app/assets/img/icon-512.png",
+  "telephone": "+355 69 876 8519",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rruga Papa Gjon Pali II",
+    "addressLocality": "Tiranë",
+    "addressCountry": "AL"
+  },
+  "servesCuisine": [
+    "Mediterranean",
+    "Sushi",
+    "Brunch",
+    "Cocktails"
+  ],
+  "priceRange": "$$",
+  "acceptsReservations": true,
+  "hasMenu": "https://web-production-e0cd8b21.up.railway.app/#menu",
+  "sameAs": [
+    "https://www.instagram.com/ritualbypadam/"
+  ],
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Padam"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "opens": "07:30",
+      "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "07:30",
+      "closes": "02:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "07:30",
+      "closes": "23:30"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <!-- Intro curtain -->
@@ -54,7 +140,7 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="hero__bg media" data-img="assets/img/hero.jpg"></div>
+      <div class="hero__bg media" data-img="assets/img/hero.jpg" data-img-sm="assets/img/hero-sm.jpg" data-alt="Arched dining room at Ritual with a large painting and plants"></div>
       <div class="hero__content">
         <svg class="hero__mark reveal" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 28C10.5 26.5 5.5 16 9 3c7 5 11 13 11 25z" fill="currentColor"/><path d="M20 28c9.5-1.5 14.5-12 11-25-7 5-11 13-11 25z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 25c-2.6-5.2-2.6-11.5 0-17 2.6 5.5 2.6 11.8 0 17z" fill="currentColor"/></svg>
         <p class="eyebrow reveal" data-i18n="hero.eyebrow">Tirana · Restaurant &amp; Cocktail Bar</p>
@@ -66,6 +152,7 @@
         <div class="hero__cta reveal">
           <a class="btn" href="#reserve" data-i18n="hero.cta1">Book a table</a>
           <a class="btn btn--ghost" href="#menu" data-i18n="hero.cta2">See the menu</a>
+          <a class="btn btn--ghost js-call" href="tel:+355698768519" data-i18n="hero.cta3">Call us</a>
         </div>
       </div>
       <a class="hero__scroll" href="#story" aria-label="Scroll down"><span></span></a>
@@ -87,19 +174,19 @@
         <div class="story__text">
           <p class="eyebrow reveal" data-i18n="story.eyebrow">Our story</p>
           <h2 class="h2 reveal" data-i18n-html="story.title">Every evening<br><em>is a ceremony.</em></h2>
-          <p class="lead reveal" data-i18n="story.p1">Ritual is the newest house from the Padam family — a place built around the small, repeated pleasures that make a night memorable: the first pour, the shared plate, the candle burning low.</p>
-          <p class="reveal" data-i18n="story.p2">Our kitchen cooks with what Albanian farmers bring us each morning, reworked with Mediterranean technique and served without hurry. The bar mixes seasonal cocktails and pours wines from small producers across the Balkans and beyond.</p>
+          <p class="lead reveal" data-i18n="story.p1">Ritual is the newest house from the Padam family — a place built around the small, repeated pleasures that make a day memorable: the morning coffee, the shared plate, the first pour of the evening.</p>
+          <p class="reveal" data-i18n="story.p2">We cook only with the finest ingredients, carefully chosen and prepared with care, and serve them without hurry. From brunch to sushi to signature cocktails, every plate and every glass is made to be remembered.</p>
           <div class="stats reveal">
-            <div><strong data-count="11">0</strong><span data-i18n="story.s1">brunch plates</span></div>
-            <div><strong data-count="20">0</strong><span data-i18n="story.s2">sushi creations</span></div>
-            <div><strong data-count="5">0</strong><span data-i18n="story.s3">signature cocktails</span></div>
+            <div><strong>07:30</strong><span data-i18n="story.s1">open every day</span></div>
+            <div><strong data-i18n="story.v2">Sat</strong><span data-i18n="story.s2">sushi Saturday</span></div>
+            <div><strong data-i18n="story.v3">Thu–Sat</strong><span data-i18n="story.s3">live &amp; DJ nights</span></div>
           </div>
         </div>
         <div class="story__media">
-          <figure class="media media--tall parallax reveal" data-speed="0.08" data-img="assets/img/story-1.jpg">
+          <figure class="media media--tall parallax reveal" data-speed="0.08" data-img="assets/img/story-1.jpg" data-alt="Arches and an olive tree in the Ritual dining room">
             <div class="art art--table"></div>
           </figure>
-          <figure class="media media--small parallax reveal" data-speed="-0.06" data-img="assets/img/story-2.jpg">
+          <figure class="media media--small parallax reveal" data-speed="-0.06" data-img="assets/img/story-2.jpg" data-alt="Orange sour cocktail with a dried orange slice">
             <div class="art art--glass"></div>
           </figure>
         </div>
@@ -144,7 +231,7 @@
       </div>
       <div class="cards">
         <article class="card reveal">
-          <div class="card__media media" data-img="assets/img/ritual-brunch.jpg"><div class="art art--sun"></div></div>
+          <div class="card__media media" data-img="assets/img/ritual-brunch.jpg" data-alt="Brunch table with chocolate pancakes, croissant and coffee"><div class="art art--sun"></div></div>
           <div class="card__body">
             <span class="card__time" data-i18n="rituals.c1.time">Every day · from 07:30</span>
             <h3 data-i18n="rituals.c1.title">The Morning Ritual</h3>
@@ -152,7 +239,7 @@
           </div>
         </article>
         <article class="card reveal">
-          <div class="card__media media" data-img="assets/img/ritual-sushi.jpg"><div class="art art--candle"></div></div>
+          <div class="card__media media" data-img="assets/img/ritual-sushi.jpg" data-alt="Chef torching a sushi roll"><div class="art art--candle"></div></div>
           <div class="card__body">
             <span class="card__time" data-i18n="rituals.c2.time">Every Saturday · 19:00 – 22:00</span>
             <h3 data-i18n="rituals.c2.title">Sushi Saturday</h3>
@@ -160,7 +247,7 @@
           </div>
         </article>
         <article class="card reveal">
-          <div class="card__media media" data-img="assets/img/ritual-night.jpg"><div class="art art--night"></div></div>
+          <div class="card__media media" data-img="assets/img/ritual-night.jpg" data-alt="Old fashioned cocktail on the bar"><div class="art art--night"></div></div>
           <div class="card__body">
             <span class="card__time" data-i18n="rituals.c3.time">Thu – Sat · 21:00 till late</span>
             <h3 data-i18n="rituals.c3.title">Live &amp; DJ Nights</h3>
@@ -172,12 +259,12 @@
 
     <!-- Private events band -->
     <section class="events section">
-      <div class="events__inner media" data-img="assets/img/events.jpg">
+      <div class="events__inner media" data-img="assets/img/events.jpg" data-alt="Prosecco in an ice bucket with glasses on a marble table">
         <div class="art art--smoke"></div>
         <div class="events__content">
           <p class="eyebrow reveal" data-i18n="events.eyebrow">Private events</p>
           <h2 class="h2 reveal" data-i18n-html="events.title">Make it <em>your</em> ritual.</h2>
-          <p class="reveal" data-i18n="events.text">Birthdays, rehearsal dinners, launches and long tables for up to 80 guests. Our team will design the menu, the music and the mood with you.</p>
+          <p class="reveal" data-i18n="events.text">Birthdays, celebrations, launches and long tables with friends. Our team will design the menu, the music and the mood with you.</p>
           <a class="btn reveal" href="#reserve" data-i18n="events.cta">Plan an event</a>
         </div>
       </div>
@@ -265,7 +352,7 @@
               <ul class="hours js-hours"></ul>
             </div>
           </div>
-          <figure class="visit__photo media reveal" data-img="assets/img/visit.jpg"></figure>
+          <figure class="visit__photo media reveal" data-img="assets/img/visit.jpg" data-alt="The Padam gate and the Ritual Resto Lounge sign"></figure>
         </div>
         <div class="visit__map reveal">
           <iframe class="js-map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -276,7 +363,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="closing media" data-img="assets/img/closing.jpg">
+    <div class="closing media" data-img="assets/img/closing.jpg" data-alt="Arched corridor with a lit plant">
       <div class="closing__content">
         <svg class="closing__mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 28C10.5 26.5 5.5 16 9 3c7 5 11 13 11 25z" fill="currentColor"/><path d="M20 28c9.5-1.5 14.5-12 11-25-7 5-11 13-11 25z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 25c-2.6-5.2-2.6-11.5 0-17 2.6 5.5 2.6 11.8 0 17z" fill="currentColor"/></svg>
         <p class="closing__title" data-i18n-html="closing.title">Your table <em>is waiting.</em></p>

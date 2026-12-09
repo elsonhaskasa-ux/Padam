@@ -14,15 +14,15 @@ const CONFIG = {
   mapQuery: "Padam Boutique Hotel, Tirana",
   // 0 = Sunday … 6 = Saturday. null = closed.
   hours: [
-    { en: "Sunday", sq: "E diel", open: "10:00", close: "23:30" },
-    { en: "Monday", sq: "E hënë", open: null, close: null },
-    { en: "Tuesday", sq: "E martë", open: "18:00", close: "00:00" },
-    { en: "Wednesday", sq: "E mërkurë", open: "18:00", close: "00:00" },
-    { en: "Thursday", sq: "E enjte", open: "18:00", close: "02:00" },
-    { en: "Friday", sq: "E premte", open: "18:00", close: "02:00" },
-    { en: "Saturday", sq: "E shtunë", open: "10:00", close: "02:00" },
+    { en: "Sunday", sq: "E diel", open: "07:30", close: "23:30" },
+    { en: "Monday", sq: "E hënë", open: "07:30", close: "00:00" },
+    { en: "Tuesday", sq: "E martë", open: "07:30", close: "00:00" },
+    { en: "Wednesday", sq: "E mërkurë", open: "07:30", close: "00:00" },
+    { en: "Thursday", sq: "E enjte", open: "07:30", close: "02:00" },
+    { en: "Friday", sq: "E premte", open: "07:30", close: "02:00" },
+    { en: "Saturday", sq: "E shtunë", open: "07:30", close: "02:00" },
   ],
-  bookingTimes: ["10:00", "11:00", "12:00", "13:00", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"],
+  bookingTimes: ["07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "15:00", "16:00", "17:00", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"],
 };
 
 /* Menu content — taken from Ritual's printed menus (Brunch, Kitchen, Sushi, Cocktails).
@@ -183,7 +183,7 @@ const I18N = {
     "menu.note": "Çmimet në Lekë (ALL). Ju lutem na tregoni për çdo alergji.",
     "rituals.eyebrow": "Ritualet",
     "rituals.title": "Nga drita e parë <em>deri në porosinë e fundit.</em>",
-    "rituals.c1.time": "Çdo ditë · nga ora 09:00",
+    "rituals.c1.time": "Çdo ditë · nga ora 07:30",
     "rituals.c1.title": "Rituali i Mëngjesit",
     "rituals.c1.text": "Mëngjes dhe brunch pa nxitim — vafla me fruta të freskëta, vezë poshe mbi salmon të tymosur, lëngje të freskëta dhe një kafe e mirë.",
     "rituals.c2.time": "Çdo të shtunë · 19:00 – 22:00",

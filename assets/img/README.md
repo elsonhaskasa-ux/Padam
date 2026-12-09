@@ -13,4 +13,11 @@ CSS artwork shown in that spot (no code changes needed). JPG, ~2000px on the lon
 | ritual-sushi.jpg | "Sushi Saturday" card | portrait 4:5 |
 | ritual-night.jpg | "Live & DJ Nights" card | portrait 4:5 |
 | events.jpg | Private events banner | wide landscape |
-| gallery-1.jpg … gallery-6.jpg | Gallery grid | mixed |
+| visit.jpg | Visit section, under the address | landscape |
+
+## Gallery
+
+Gallery photos live in `g/` (about 1200px on the long edge). To add one, put the file in `g/`
+(e.g. `g/61.jpg`) and add a line to the `GALLERY` list near the bottom of `main.js`:
+`[61, "food"]`. The category is one of food, drinks, space or people. Add a third value
+such as `"3/2"` for a landscape photo.

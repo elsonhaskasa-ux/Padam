@@ -198,6 +198,12 @@ const I18N = {
     "events.cta": "Planifiko një event",
     "gallery.eyebrow": "Galeria",
     "gallery.title": "Momente <em>në Ritual.</em>",
+    "gallery.all": "Të gjitha",
+    "gallery.food": "Ushqim",
+    "gallery.drinks": "Pije",
+    "gallery.space": "Ambienti",
+    "gallery.people": "Njerëz",
+    "gallery.more": "Shfaq më shumë",
     "reserve.eyebrow": "Rezervime",
     "reserve.title": "Na ruani <em>një vend.</em>",
     "reserve.text": "Rezervoni online dhe ne do t’ju konfirmojmë në WhatsApp. Për grupe më të mëdha se 8 persona ose për evente private, ju lutem na telefononi.",
@@ -460,17 +466,97 @@ if (!reduceMotion && parallaxEls.length) {
   update();
 }
 
-/* ---------- Gallery lightbox ---------- */
+/* ---------- Gallery ----------
+   Every photo lives in assets/img/g/. To add one: drop the file there and add a line
+   below — [file number, category, aspect ratio (optional, width / height)]. */
+const GALLERY = [
+  [59, "space"], [25, "food", "4/5"], [32, "drinks"], [21, "people"],
+  [53, "space"], [30, "food"], [13, "drinks", "4/5"], [56, "space", "4/5"],
+  [38, "food"], [22, "people"], [9, "drinks"], [33, "food", "3/2"],
+  [52, "space"], [41, "food"], [28, "people"], [51, "drinks"],
+  [37, "food"], [18, "space"], [14, "drinks"], [35, "people", "3/2"],
+  [29, "food"], [48, "space", "1/2"], [15, "drinks"], [40, "food"],
+  [16, "people"], [57, "drinks"], [36, "food"], [50, "space"],
+  [46, "food", "3/2"], [19, "people"], [55, "drinks"], [12, "space"],
+  [39, "food"], [20, "people"], [42, "food"], [17, "space"],
+  [44, "food"], [11, "space"], [26, "food"], [60, "space"], [45, "food"], [31, "food"],
+].map(([n, cat, ar]) => ({ src: `assets/img/g/${n}.jpg`, cat, ar: ar || "2/3" }));
+
+const galleryEl = $(".js-gallery");
+const moreBtn = $(".js-more");
+const FIRST_BATCH = 16;
+let galleryFilter = "all";
+let galleryExpanded = false;
+
+galleryEl.innerHTML = GALLERY.map((p, i) =>
+  `<button class="g" data-i="${i}" data-cat="${p.cat}" style="--ar:${p.ar}" aria-label="Open photo ${i + 1}">` +
+  `<img src="${p.src}" alt="Ritual by Padam" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')"></button>`
+).join("");
+const tiles = $$(".g", galleryEl);
+
+const visibleTiles = () => tiles.filter((t) => !t.classList.contains("is-hidden"));
+function applyGallery() {
+  let shown = 0;
+  tiles.forEach((t) => {
+    const match = galleryFilter === "all" || t.dataset.cat === galleryFilter;
+    const inBatch = galleryFilter !== "all" || galleryExpanded || shown < FIRST_BATCH;
+    const show = match && inBatch;
+    t.classList.toggle("is-hidden", !show);
+    if (show) shown++;
+  });
+  moreBtn.parentElement.hidden = galleryFilter !== "all" || galleryExpanded;
+}
+$$(".chip").forEach((c) => c.addEventListener("click", () => {
+  $$(".chip").forEach((x) => x.classList.toggle("is-active", x === c));
+  galleryFilter = c.dataset.filter;
+  applyGallery();
+}));
+moreBtn.addEventListener("click", () => { galleryExpanded = true; applyGallery(); });
+applyGallery();
+
+/* Lightbox with previous / next (arrows, keyboard and swipe) */
 const lightbox = document.createElement("div");
 lightbox.className = "lightbox";
-lightbox.innerHTML = '<div class="lightbox__inner media"></div>';
+lightbox.innerHTML =
+  '<img class="lightbox__img" alt="">' +
+  '<button class="lightbox__btn lightbox__prev" aria-label="Previous">←</button>' +
+  '<button class="lightbox__btn lightbox__next" aria-label="Next">→</button>' +
+  '<button class="lightbox__btn lightbox__close" aria-label="Close">✕</button>' +
+  '<span class="lightbox__count"></span>';
 document.body.appendChild(lightbox);
-$$(".g").forEach((g) => g.addEventListener("click", () => {
-  $(".lightbox__inner", lightbox).innerHTML = g.innerHTML;
+const lbImg = $(".lightbox__img", lightbox);
+let lbList = [], lbPos = 0;
+function lbShow(pos) {
+  lbPos = (pos + lbList.length) % lbList.length;
+  lbImg.src = GALLERY[+lbList[lbPos].dataset.i].src;
+  $(".lightbox__count", lightbox).textContent = `${lbPos + 1} / ${lbList.length}`;
+}
+const lbClose = () => { lightbox.classList.remove("is-open"); document.body.style.overflow = ""; };
+galleryEl.addEventListener("click", (e) => {
+  const t = e.target.closest(".g");
+  if (!t) return;
+  lbList = visibleTiles();
+  lbShow(lbList.indexOf(t));
   lightbox.classList.add("is-open");
-}));
-lightbox.addEventListener("click", () => lightbox.classList.remove("is-open"));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("is-open"); });
+  document.body.style.overflow = "hidden";
+});
+$(".lightbox__prev", lightbox).addEventListener("click", (e) => { e.stopPropagation(); lbShow(lbPos - 1); });
+$(".lightbox__next", lightbox).addEventListener("click", (e) => { e.stopPropagation(); lbShow(lbPos + 1); });
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target === lbImg || e.target.closest(".lightbox__close")) lbClose(); });
+document.addEventListener("keydown", (e) => {
+  if (!lightbox.classList.contains("is-open")) return;
+  if (e.key === "Escape") lbClose();
+  if (e.key === "ArrowLeft") lbShow(lbPos - 1);
+  if (e.key === "ArrowRight") lbShow(lbPos + 1);
+});
+let touchX = null;
+lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) lbShow(lbPos + (dx < 0 ? 1 : -1));
+  touchX = null;
+});
 
 /* ---------- Reservation form → WhatsApp ---------- */
 const form = $(".form");

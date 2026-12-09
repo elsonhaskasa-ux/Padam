@@ -194,14 +194,15 @@
         </div>
         <a class="link reveal" href="https://instagram.com/ritualbypadam" target="_blank" rel="noopener">@ritualbypadam ↗</a>
       </div>
-      <div class="gallery__grid">
-        <figure class="g g--1 media reveal" data-img="assets/img/gallery-1.jpg"><div class="art art--g1"></div></figure>
-        <figure class="g g--2 media reveal" data-img="assets/img/gallery-2.jpg"><div class="art art--g2"></div></figure>
-        <figure class="g g--3 media reveal" data-img="assets/img/gallery-3.jpg"><div class="art art--g3"></div></figure>
-        <figure class="g g--4 media reveal" data-img="assets/img/gallery-4.jpg"><div class="art art--g4"></div></figure>
-        <figure class="g g--5 media reveal" data-img="assets/img/gallery-5.jpg"><div class="art art--g5"></div></figure>
-        <figure class="g g--6 media reveal" data-img="assets/img/gallery-6.jpg"><div class="art art--g6"></div></figure>
+      <div class="gallery__filters reveal" role="tablist">
+        <button class="chip is-active" data-filter="all" data-i18n="gallery.all">All</button>
+        <button class="chip" data-filter="food" data-i18n="gallery.food">Food</button>
+        <button class="chip" data-filter="drinks" data-i18n="gallery.drinks">Drinks</button>
+        <button class="chip" data-filter="space" data-i18n="gallery.space">The space</button>
+        <button class="chip" data-filter="people" data-i18n="gallery.people">People</button>
       </div>
+      <div class="gallery__grid js-gallery"></div>
+      <div class="gallery__more"><button class="btn btn--ghost js-more" data-i18n="gallery.more">Show more</button></div>
     </section>
 
     <!-- Reserve -->
@@ -267,6 +268,7 @@
               <ul class="hours js-hours"></ul>
             </div>
           </div>
+          <figure class="visit__photo media reveal" data-img="assets/img/visit.jpg"></figure>
         </div>
         <div class="visit__map reveal">
           <iframe class="js-map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

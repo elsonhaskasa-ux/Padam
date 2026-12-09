@@ -162,7 +162,7 @@ const I18N = {
     "nav.visit": "Na vizitoni",
     "nav.reserve": "Rezervo",
     "hero.eyebrow": "Tiranë · Restorant & Kokteil Bar",
-    "hero.tag": "Ha ngadalë. Pi mirë. Qëndro pak më gjatë.",
+    "hero.tag": "Rituali yt i përditshëm.",
     "hero.cta1": "Rezervo një tavolinë",
     "hero.cta2": "Shiko menunë",
     "story.eyebrow": "Historia jonë",
